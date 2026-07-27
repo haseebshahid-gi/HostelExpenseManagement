@@ -1,0 +1,131 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model HostelExpenseManagement.Models.DashboardViewModel
+
+<h1 class="text-center my-4">Daily Record</h1>
+
+<div class="card shadow mb-5">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover table-striped align-middle text-center">
+                <thead class="table-primary">
+                    <tr>
+                        <th>Date</th>
+                        <th>Breakfast</th>
+                        <th>Paid By</th>
+                        <th>Lunch</th>
+                        <th>Paid By</th>
+                        <th>Dinner</th>
+                        <th>Paid By</th>
+                        <th>Other Expenses</th>
+                        <th>Paid By</th>
+                        <th>Total</th>
+                        <th>Share</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.DailyRecords.Any())
+                    {
+                        <tr>
+                            <td colspan="11" class="text-muted">No expense records yet.</td>
+                        </tr>
+                    }
+                    @foreach (var item in Model.DailyRecords)
+                    {
+                        <tr>
+                            <td>@item.Date.ToString("dd-MM-yy")</td>
+                            <td>@item.Breakfast.ToString("0.##")</td>
+                            <td>@item.BreakfastPaidBy</td>
+                            <td>@item.Lunch.ToString("0.##")</td>
+                            <td>@item.LunchPaidBy</td>
+                            <td>@item.Dinner.ToString("0.##")</td>
+                            <td>@item.DinnerPaidBy</td>
+                            <td>@item.Other.ToString("0.##")</td>
+                            <td>@item.OtherPaidBy</td>
+                            <td class="fw-bold text-success">@item.Total.ToString("0.##")</td>
+                            <td class="fw-bold text-primary">@item.Share.ToString("0.##")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<h1 class="text-center my-4">Each Person Record</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle">
+                <thead class="table-primary">
+                    <tr>
+                        @if (!Model.Balances.Any())
+                        {
+                            <th>No participants yet</th>
+                        }
+                        @foreach (var b in Model.Balances)
+                        {
+                            <th>@b.Name Status</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        @foreach (var b in Model.Balances)
+                        {
+                            var balance = b.Balance ?? 0;
+                            var isPositive = balance >= 0;
+                            <td class="fw-bold fs-5 @(isPositive ? "text-success" : "text-danger")">
+                                @(isPositive ? "+" : "")@balance.ToString("0.##")
+                            </td>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p class="text-muted small mb-0">
+            <span class="text-success fw-bold">Positive</span> = paid more than their share (to be paid back).
+            <span class="text-danger fw-bold">Negative</span> = owes money to the group.
+        </p>
+    </div>
+</div>
+
+@if (Model.Balances.Any())
+{
+    <div class="card shadow mb-5">
+        <div class="card-body">
+            <h5 class="card-title">Balance Breakdown</h5>
+            <div class="table-responsive">
+                <table class="table table-sm table-bordered text-center align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Total Paid</th>
+                            <th>Share</th>
+                            <th>Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var b in Model.Balances)
+                        {
+                            var balance = b.Balance ?? 0;
+                            var isPositive = balance >= 0;
+                            <tr>
+                                <td>@b.Name</td>
+                                <td>@((b.TotalPaid ?? 0).ToString("0.##"))</td>
+                                <td>@((b.Share ?? 0).ToString("0.##"))</td>
+                                <td class="fw-bold @(isPositive ? "text-success" : "text-danger")">
+                                    @(isPositive ? "+" : "")@balance.ToString("0.##")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+}

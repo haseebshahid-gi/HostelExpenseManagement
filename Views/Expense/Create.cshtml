@@ -1,0 +1,92 @@
+﻿@model HostelExpenseManagement.Models.DailyExpenseViewModel
+
+@* <h1>Enter Today's Record</h1>
+<form method="post">
+    <div class="mt-3">
+        <label class="form-label">Enter Breakfast Amount</label>
+        <input class="form-control" type="number" value="1"/>
+    </div>
+    <div class="mt-3">
+        <label class="form-label">Paid by</label>
+        <options>
+
+        </options>
+    </div>
+    <div class="mt-3">
+        <label class="form-label">Enter Lunch Amount</label>
+        <input class="form-control" type="number" value="2" />
+    </div>
+    <div class="mt-3">
+        <label class="form-label">Enter Dinner Amount</label>
+        <input class="form-control" type="number" value="3" />
+    </div>
+    <div class="mt-3">
+        <label class="form-label">Enter Other Expense Amount</label>
+        <input class="form-control" type="number" value="4" />
+    </div>
+    <div class="mt-3">
+        <button class="btn btn-primary" type="submit">Submit</button>
+        <p>         </p>
+        <button class="btn btn-primary">Add User Detail</button>
+    </div>
+</form> *@
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-succes">@TempData["SuccessMessage"]</div>
+}
+<form method="post">
+<div class="mb-3">
+    <label>Breakfast Amount</label>
+    <input asp-for="BreakfastAmount" class="form-control"/>
+</div>
+<div class="mb-3">
+    <label>Paid By</label>
+    <select asp-for="BreakfastPaidById"
+            class="form-select"
+            asp-items="@(new SelectList(ViewBag.Users, "Id", "Name"))">
+        <option value="">-- Select User --</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label>Lunch Amount</label>
+    <input asp-for="LunchAmount" class="form-control"/>
+</div>
+<div class="mb-3">
+    <label>Paid By</label>
+    <select asp-for="LunchPaidById"
+            class="form-select"
+            asp-items="@(new SelectList(ViewBag.Users, "Id", "Name"))">
+        <option value="">-- Select User --</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label>Dinner Amount</label>
+    <input asp-for="DinnerAmount" class="form-control"/>
+</div>
+<div class="mb-3">
+    <label>Paid By</label>
+    <select asp-for="DinnerPaidById" class="form-select" asp-items="@(new SelectList(ViewBag.Users,"Id","Name"))">
+        <option value="">-- Select User --</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label>Other Expense</label>
+    <input asp-for="OtherAmount" class="form-control"/>
+</div>
+<div class="mb-3">
+    <label>Paid By</label>
+
+    <select asp-for="OtherPaidById"
+            class="form-select"
+            asp-items="@(new SelectList(ViewBag.Users, "Id", "Name"))">
+        <option value="">-- Select User --</option>
+    </select>
+
+</div>
+<button type="submit" class="btn btn-primary">
+    Save
+</button>
+</form>
